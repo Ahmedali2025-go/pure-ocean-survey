@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Satisfaction Survey - PURE OCEAN Water Treatment Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-deep: #0a4d68;
+            --ocean-primary: #088395;
+            --ocean-light: #05bfdb;
+            --ocean-pale: #e8f6f8;
+            --ocean-white: #f0f9fa;
+            --text-dark: #1a2b3c;
+            --text-medium: #4a6572;
+            --text-light: #7a8d99;
+            --accent: #00d4ff;
+            --border-light: #c5e4e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(180deg, #e8f6f8 0%, #f0f9fa 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .survey-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(8, 131, 149, 0.12);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .wave-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--ocean-deep), var(--ocean-primary), var(--ocean-light), var(--ocean-primary), var(--ocean-deep));
+            background-size: 200% 100%;
+            animation: waveFlow 8s ease infinite;
+        }
+
+        @keyframes waveFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-primary) 100%);
+            padding: 35px 50px 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            width: clamp(70px, 12vw, 100px);
+            aspect-ratio: 9 / 8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .logo-container a {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .header-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .header-text .tagline {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .survey-badge {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .survey-body {
+            padding: 40px 50px;
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .intro-text h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            color: var(--ocean-deep);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .intro-text p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .time-estimate {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 5px 14px;
+            background: var(--ocean-pale);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--ocean-primary);
+            font-weight: 600;
+        }
+
+        .time-estimate svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            color: var(--ocean-deep);
+            font-weight: 600;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--ocean-pale), var(--ocean-white));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ocean-primary);
+        }
+
+        .section-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .rating-group {
+            margin-bottom: 22px;
+        }
+
+        .rating-label {
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating-label .required {
+            color: #e74c3c;
+            font-size: 0.8rem;
+        }
+
+        .rating-scale {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .rating-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+
+        .rating-option label {
+            display: block;
+            padding: 10px 5px;
+            background: var(--ocean-white);
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .rating-option label:hover {
+            border-color: var(--ocean-light);
+            background: var(--ocean-pale);
+            transform: translateY(-2px);
+        }
+
+        .rating-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, var(--ocean-primary), var(--ocean-light));
+            border-color: var(--ocean-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(8, 131, 149, 0.25);
+        }
+
+        .rating-legend {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            padding: 0 5px;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .option-item {
+            position: relative;
+        }
+
+        .option-item input[type="checkbox"],
+        .option-item input[type="radio"] {
+            display: none;
+        }
+
+        .option-item label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: var(--ocean-white);
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        .option-item label::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-light);
+            border-radius: 5px;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+        }
+
+        .option-item input[type="radio"] + label::before {
+            border-radius: 50%;
+        }
+
+        .option-item label:hover {
+            border-color: var(--ocean-light);
+            background: var(--ocean-pale);
+        }
+
+        .option-item input:checked + label {
+            border-color: var(--ocean-primary);
+            background: linear-gradient(135deg, rgba(8,131,149,0.05), rgba(5,191,219,0.05));
+            color: var(--ocean-deep);
+            font-weight: 600;
+        }
+
+        .option-item input[type="checkbox"]:checked + label::before {
+            background: var(--ocean-primary);
+            border-color: var(--ocean-primary);
+            content: '✓';
+        }
+
+        .option-item input[type="radio"]:checked + label::before {
+            background: var(--ocean-primary);
+            border-color: var(--ocean-primary);
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+        .text-input-group {
+            margin-bottom: 18px;
+        }
+
+        .text-input-group label {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .text-input-group input[type="text"],
+        .text-input-group input[type="email"],
+        .text-input-group input[type="tel"],
+        .text-input-group select,
+        .text-input-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: var(--ocean-white);
+            transition: all 0.2s ease;
+        }
+
+        .text-input-group input:focus,
+        .text-input-group select:focus,
+        .text-input-group textarea:focus {
+            outline: none;
+            border-color: var(--ocean-primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(8, 131, 149, 0.1);
+        }
+
+        .text-input-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .nps-container {
+            background: linear-gradient(135deg, var(--ocean-pale), var(--ocean-white));
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-light);
+        }
+
+        .nps-scale {
+            display: flex;
+            gap: 6px;
+            margin-top: 15px;
+        }
+
+        .nps-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .nps-option input {
+            display: none;
+        }
+
+        .nps-option label {
+            display: block;
+            padding: 10px 0;
+            background: white;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            transition: all 0.2s ease;
+        }
+
+        .nps-option label:hover {
+            border-color: var(--ocean-light);
+            transform: scale(1.05);
+        }
+
+        .nps-option input:checked + label {
+            background: var(--ocean-primary);
+            border-color: var(--ocean-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(8, 131, 149, 0.3);
+        }
+
+        .nps-legend {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-light);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--ocean-deep), var(--ocean-primary));
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(8, 131, 149, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(8, 131, 149, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .privacy-note {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Success Screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-screen.show {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--ocean-primary), var(--ocean-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(8, 131, 149, 0.3);
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .success-screen h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ocean-deep);
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .success-screen .thank-you {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ocean-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .success-screen p {
+            color: var(--text-medium);
+            font-size: 1rem;
+            max-width: 450px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .success-details {
+            background: var(--ocean-pale);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin: 25px auto;
+            max-width: 400px;
+            text-align: left;
+            border: 1px solid var(--border-light);
+        }
+
+        .success-details h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ocean-deep);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .success-details .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            border-bottom: 1px dashed var(--border-light);
+        }
+
+        .success-details .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .success-details .detail-value {
+            font-weight: 600;
+            color: var(--ocean-deep);
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, var(--ocean-deep), var(--ocean-primary));
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(8, 131, 149, 0.3);
+            margin-top: 10px;
+        }
+
+        .close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(8, 131, 149, 0.4);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #f8fafb, var(--ocean-white));
+            padding: 25px 50px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo {
+            width: clamp(44px, 8vw, 58px);
+            aspect-ratio: 10 / 9;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .footer-logo a {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .footer-brand-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--ocean-deep);
+            font-size: 0.95rem;
+        }
+
+        .footer-contact {
+            text-align: right;
+            color: var(--text-medium);
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        .footer-contact strong {
+            color: var(--ocean-deep);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .footer-contact a {
+            color: var(--ocean-primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-contact a:hover {
+            color: var(--ocean-deep);
+            text-decoration: underline;
+        }
+
+        .water-drop {
+            position: absolute;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .drop-1 {
+            top: 120px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+        }
+
+        .drop-2 {
+            bottom: 100px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .survey-container { box-shadow: none; border-radius: 0; max-width: 100%; }
+            .submit-section { display: none; }
+            .success-screen { display: none !important; }
+            .rating-option label, .nps-option label, .option-item label {
+                border: 2px solid #ccc !important;
+                background: white !important;
+                color: #333 !important;
+            }
+            .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .wave-decoration { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        @media (max-width: 600px) {
+            .survey-body { padding: 25px 20px; }
+            .header { padding: 25px 20px 20px; }
+            .header-content { flex-direction: column; text-align: center; gap: 15px; }
+            .logo-container { width: clamp(60px, 18vw, 80px); }
+            .survey-badge { position: static; display: inline-block; margin-top: 15px; }
+            .input-row { grid-template-columns: 1fr; }
+            .option-grid { grid-template-columns: 1fr; }
+            .rating-scale { flex-wrap: wrap; }
+            .rating-option { min-width: 45px; }
+            .nps-scale { flex-wrap: wrap; }
+            .nps-option { min-width: 30px; }
+            .footer { flex-direction: column; text-align: center; padding: 20px 25px; }
+            .footer-contact { text-align: center; }
+            .success-screen { padding: 40px 20px; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="survey-container">
+        <div class="wave-decoration"></div>
+        <svg class="water-drop drop-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <svg class="water-drop drop-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <a href="https://www.image2url.com/r2/default/images/1777100093637-c9d116a9-522d-4e58-9540-2f0552179371.jpg" target="_blank" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">
+                    <img src="https://www.image2url.com/r2/default/images/1777100093637-c9d116a9-522d-4e58-9540-2f0552179371.jpg" alt="PURE OCEAN Logo" style="width:100%;height:100%;object-fit:contain;object-position:center;display:block;" onerror="this.parentElement.parentElement.style.display='none'">
+                    </a>
+                </div>
+                <div class="header-text">
+                    <h1>PURE OCEAN</h1>
+                    <div class="tagline">Water Treatment Solutions</div>
+                </div>
+            </div>
+            <div class="survey-badge">Customer Survey</div>
+        </header>
+
+        <div class="survey-body">
+            <!-- Form View -->
+            <div id="formView">
+                <div class="intro-text">
+                    <h2>How Are We Doing?</h2>
+                    <p>Your feedback helps us deliver cleaner, safer water and better service. Thank you for taking a moment to share your experience with us.</p>
+                    <div class="time-estimate">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Takes about 2 minutes
+                    </div>
+                </div>
+
+                <form id="surveyForm" action="https://formspree.io/f/maqavzar" method="POST">
+                    <input type="hidden" name="_subject" value="PURE OCEAN Customer Satisfaction Survey Response">
+                    <input type="hidden" name="services_used" id="services_used" value="">
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                </svg>
+                            </div>
+                            Service Experience
+                        </div>
+
+                        <div class="rating-group">
+                            <div class="rating-label">How satisfied are you with the quality of your RO water? <span class="required">*</span></div>
+                            <div class="rating-scale">
+                                <div class="rating-option"><input type="radio" name="water_quality" id="wq1" value="1" required><label for="wq1">1</label></div>
+                                <div class="rating-option"><input type="radio" name="water_quality" id="wq2" value="2"><label for="wq2">2</label></div>
+                                <div class="rating-option"><input type="radio" name="water_quality" id="wq3" value="3"><label for="wq3">3</label></div>
+                                <div class="rating-option"><input type="radio" name="water_quality" id="wq4" value="4"><label for="wq4">4</label></div>
+                                <div class="rating-option"><input type="radio" name="water_quality" id="wq5" value="5"><label for="wq5">5</label></div>
+                            </div>
+                            <div class="rating-legend"><span>Very Dissatisfied</span><span>Very Satisfied</span></div>
+                        </div>
+
+                        <div class="rating-group">
+                            <div class="rating-label">How would you rate the professionalism of our technician? <span class="required">*</span></div>
+                            <div class="rating-scale">
+                                <div class="rating-option"><input type="radio" name="technician" id="tech1" value="1" required><label for="tech1">1</label></div>
+                                <div class="rating-option"><input type="radio" name="technician" id="tech2" value="2"><label for="tech2">2</label></div>
+                                <div class="rating-option"><input type="radio" name="technician" id="tech3" value="3"><label for="tech3">3</label></div>
+                                <div class="rating-option"><input type="radio" name="technician" id="tech4" value="4"><label for="tech4">4</label></div>
+                                <div class="rating-option"><input type="radio" name="technician" id="tech5" value="5"><label for="tech5">5</label></div>
+                            </div>
+                            <div class="rating-legend"><span>Poor</span><span>Excellent</span></div>
+                        </div>
+
+                        <div class="rating-group">
+                            <div class="rating-label">How satisfied are you with our response time? <span class="required">*</span></div>
+                            <div class="rating-scale">
+                                <div class="rating-option"><input type="radio" name="response_time" id="rt1" value="1" required><label for="rt1">1</label></div>
+                                <div class="rating-option"><input type="radio" name="response_time" id="rt2" value="2"><label for="rt2">2</label></div>
+                                <div class="rating-option"><input type="radio" name="response_time" id="rt3" value="3"><label for="rt3">3</label></div>
+                                <div class="rating-option"><input type="radio" name="response_time" id="rt4" value="4"><label for="rt4">4</label></div>
+                                <div class="rating-option"><input type="radio" name="response_time" id="rt5" value="5"><label for="rt5">5</label></div>
+                            </div>
+                            <div class="rating-legend"><span>Very Slow</span><span>Very Fast</span></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M12 18h.01"/>
+                                </svg>
+                            </div>
+                            Product & Maintenance
+                        </div>
+
+                        <div class="rating-group">
+                            <div class="rating-label">How would you rate the overall performance of your RO system? <span class="required">*</span></div>
+                            <div class="rating-scale">
+                                <div class="rating-option"><input type="radio" name="performance" id="perf1" value="1" required><label for="perf1">1</label></div>
+                                <div class="rating-option"><input type="radio" name="performance" id="perf2" value="2"><label for="perf2">2</label></div>
+                                <div class="rating-option"><input type="radio" name="performance" id="perf3" value="3"><label for="perf3">3</label></div>
+                                <div class="rating-option"><input type="radio" name="performance" id="perf4" value="4"><label for="perf4">4</label></div>
+                                <div class="rating-option"><input type="radio" name="performance" id="perf5" value="5"><label for="perf5">5</label></div>
+                            </div>
+                            <div class="rating-legend"><span>Not Working Well</span><span>Works Perfectly</span></div>
+                        </div>
+
+                        <div class="text-input-group">
+                            <label>How often do you require maintenance or filter changes?</label>
+                            <div class="option-grid">
+                                <div class="option-item"><input type="radio" name="maintenance_freq" id="mf1" value="Every 3-6 months"><label for="mf1">Every 3-6 months</label></div>
+                                <div class="option-item"><input type="radio" name="maintenance_freq" id="mf2" value="Every 6-12 months"><label for="mf2">Every 6-12 months</label></div>
+                                <div class="option-item"><input type="radio" name="maintenance_freq" id="mf3" value="Less than once a year"><label for="mf3">Less than once a year</label></div>
+                                <div class="option-item"><input type="radio" name="maintenance_freq" id="mf4" value="I'm not sure"><label for="mf4">I'm not sure</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                                </svg>
+                            </div>
+                            Communication & Support
+                        </div>
+
+                        <div class="rating-group">
+                            <div class="rating-label">How clear and helpful was our communication? <span class="required">*</span></div>
+                            <div class="rating-scale">
+                                <div class="rating-option"><input type="radio" name="communication" id="comm1" value="1" required><label for="comm1">1</label></div>
+                                <div class="rating-option"><input type="radio" name="communication" id="comm2" value="2"><label for="comm2">2</label></div>
+                                <div class="rating-option"><input type="radio" name="communication" id="comm3" value="3"><label for="comm3">3</label></div>
+                                <div class="rating-option"><input type="radio" name="communication" id="comm4" value="4"><label for="comm4">4</label></div>
+                                <div class="rating-option"><input type="radio" name="communication" id="comm5" value="5"><label for="comm5">5</label></div>
+                            </div>
+                            <div class="rating-legend"><span>Confusing</span><span>Very Clear</span></div>
+                        </div>
+
+                        <div class="text-input-group">
+                            <label>Which service did you most recently use? (Select all that apply)</label>
+                            <div class="option-grid">
+                                <div class="option-item"><input type="checkbox" name="services" id="svc1" value="New Installation"><label for="svc1">New Installation</label></div>
+                                <div class="option-item"><input type="checkbox" name="services" id="svc2" value="Regular Maintenance"><label for="svc2">Regular Maintenance</label></div>
+                                <div class="option-item"><input type="checkbox" name="services" id="svc3" value="Repair Service"><label for="svc3">Repair Service</label></div>
+                                <div class="option-item"><input type="checkbox" name="services" id="svc4" value="Filter Replacement"><label for="svc4">Filter Replacement</label></div>
+                                <div class="option-item"><input type="checkbox" name="services" id="svc5" value="Water Testing / Consultation"><label for="svc5">Water Testing / Consultation</label></div>
+                                <div class="option-item"><input type="checkbox" name="services" id="svc6" value="System Upgrade"><label for="svc6">System Upgrade</label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            </div>
+                            Recommendation
+                        </div>
+
+                        <div class="nps-container">
+                            <div class="rating-label" style="text-align: center; margin-bottom: 5px;">How likely are you to recommend PURE OCEAN to a friend or colleague? <span class="required">*</span></div>
+                            <div style="text-align: center; font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px;">0 = Not at all likely &nbsp;&nbsp;|&nbsp;&nbsp; 10 = Extremely likely</div>
+                            <div class="nps-scale">
+                                <div class="nps-option"><input type="radio" name="nps" id="nps0" value="0" required><label for="nps0">0</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps1" value="1"><label for="nps1">1</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps2" value="2"><label for="nps2">2</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps3" value="3"><label for="nps3">3</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps4" value="4"><label for="nps4">4</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps5" value="5"><label for="nps5">5</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps6" value="6"><label for="nps6">6</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps7" value="7"><label for="nps7">7</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps8" value="8"><label for="nps8">8</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps9" value="9"><label for="nps9">9</label></div>
+                                <div class="nps-option"><input type="radio" name="nps" id="nps10" value="10"><label for="nps10">10</label></div>
+                            </div>
+                            <div class="nps-legend"><span>Not Likely</span><span>Extremely Likely</span></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </div>
+                            Your Feedback
+                        </div>
+
+                        <div class="text-input-group">
+                            <label>What do you like most about our service?</label>
+                            <textarea name="likes_most" id="likes_most" placeholder="Tell us what we're doing right..."></textarea>
+                        </div>
+
+                        <div class="text-input-group">
+                            <label>What could we improve?</label>
+                            <textarea name="opinion" id="opinion" placeholder="We're always looking to get better..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            Contact Information <span style="font-weight: 400; color: var(--text-light); font-size: 0.85rem;">(Optional)</span>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="text-input-group">
+                                <label>Full Name</label>
+                                <input type="text" name="name" placeholder="John Doe">
+                            </div>
+                            <div class="text-input-group">
+                                <label>Email Address</label>
+                                <input type="email" name="email" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="text-input-group">
+                                <label>Phone Number</label>
+                                <input type="tel" name="phone" placeholder="(555) 123-4567">
+                            </div>
+                            <div class="text-input-group">
+                                <label>Service Date (Approximate)</label>
+                                <input type="text" name="service_date" placeholder="MM/DD/YYYY">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="submit-section">
+                        <button type="submit" class="submit-btn" id="submitBtn">Submit Feedback</button>
+                        <div class="privacy-note">Your responses are confidential and used solely to improve our services.</div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Screen -->
+            <div class="success-screen" id="successScreen">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <h2>Thank you for your feedback.</h2>
+                <div class="thank-you">Your response has been successfully recorded.</div>
+                <p>We truly appreciate you taking the time to share your experience with us. Your insights help us deliver cleaner, safer water and continuously improve our services.</p>
+
+                <div class="success-details" id="successDetails">
+                    <h4>Survey Summary</h4>
+                </div>
+
+                <button class="close-btn" onclick="if(!window.close()){this.textContent='✓ Thank you! You may close this tab.'; this.style.background='#088395';}">Close Survey</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <a href="https://www.image2url.com/r2/default/images/1777100093637-c9d116a9-522d-4e58-9540-2f0552179371.jpg" target="_blank" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">
+                    <img src="https://www.image2url.com/r2/default/images/1777100093637-c9d116a9-522d-4e58-9540-2f0552179371.jpg" alt="PURE OCEAN Logo" style="width:100%;height:100%;object-fit:contain;object-position:center;display:block;" onerror="this.parentElement.parentElement.style.display='none'">
+                    </a>
+                </div>
+                <div class="footer-brand-text">PURE OCEAN<br><span style="font-size: 0.75rem; font-weight: 400; opacity: 0.8;">Water Treatment Solutions</span></div>
+            </div>
+            <div class="footer-contact">
+                <strong>Contact Us</strong>
+                <a href="tel:+9660509006093">+966 (0) 509006093</a><br>
+                <a href="mailto:info@pureoceansa.com">info@pureoceansa.com</a><br>
+                <a href="https://www.pureoceansa.com" target="_blank">www.pureoceansa.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+            const form = this;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // ── Step 1: Consolidate checkbox group "services" into a
+            //    single readable hidden field for Formspree ──────────
+            const checkedServices = Array.from(
+                form.querySelectorAll('input[name="services"]:checked')
+            ).map(cb => cb.value);
+            const servicesField = document.getElementById('services_used');
+            servicesField.value = checkedServices.length > 0
+                ? checkedServices.join(', ')
+                : 'None selected';
+
+            // Disable raw checkbox inputs so FormData only picks up
+            // the consolidated hidden field, not duplicate raw values
+            form.querySelectorAll('input[name="services"]').forEach(cb => {
+                cb.disabled = true;
+            });
+
+            // ── Step 2: Build FormData AFTER hidden field is set ────
+            const formData = new FormData(form);
+
+            // ── Step 3: Snapshot values for the success summary ─────
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    data[key] = Array.isArray(data[key])
+                        ? [...data[key], value]
+                        : [data[key], value];
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            const formatValue = (val) => {
+                if (Array.isArray(val)) return val.join(', ');
+                if (!val || val === '') return 'Not provided';
+                return val;
+            };
+
+            // ── Step 4: Submit to Formspree ─────────────────────────
+            // FormData is sent (not JSON) — required for Formspree file
+            // uploads and correct field mapping. Do NOT set Content-Type;
+            // the browser sets it automatically with the correct boundary.
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(response => {
+                // Re-enable checkboxes regardless of outcome
+                form.querySelectorAll('input[name="services"]').forEach(cb => {
+                    cb.disabled = false;
+                });
+
+                if (!response.ok) throw new Error('Submission failed');
+
+                // Build summary only after server confirms success
+                const summaryHTML = `
+                    <div class="detail-row"><span>Water Quality</span><span class="detail-value">${formatValue(data.water_quality)}/5</span></div>
+                    <div class="detail-row"><span>Technician</span><span class="detail-value">${formatValue(data.technician)}/5</span></div>
+                    <div class="detail-row"><span>Response Time</span><span class="detail-value">${formatValue(data.response_time)}/5</span></div>
+                    <div class="detail-row"><span>RO Performance</span><span class="detail-value">${formatValue(data.performance)}/5</span></div>
+                    <div class="detail-row"><span>Communication</span><span class="detail-value">${formatValue(data.communication)}/5</span></div>
+                    <div class="detail-row"><span>NPS Score</span><span class="detail-value">${formatValue(data.nps)}/10</span></div>
+                    <div class="detail-row"><span>Opinion / Feedback</span><span class="detail-value">${formatValue(data.opinion)}</span></div>
+                    <div class="detail-row"><span>Submitted</span><span class="detail-value">${new Date().toLocaleDateString()}</span></div>
+                `;
+                document.getElementById('successDetails').innerHTML = '<h4>Survey Summary</h4>' + summaryHTML;
+                document.getElementById('formView').style.display = 'none';
+                document.getElementById('successScreen').classList.add('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            })
+            .catch(() => {
+                form.querySelectorAll('input[name="services"]').forEach(cb => {
+                    cb.disabled = false;
+                });
+                alert('Something went wrong. Please try again or contact us directly at a.ali@pureoceansa.com');
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            });
+        });
+    </script>
+</body>
+</html>
